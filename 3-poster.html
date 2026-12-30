@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Academy Bern – Design 3 «Poster»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ecdfc6;--paper-2:#e2d2b3;--ink:#141210;--gold:#b98c2e;--gold-l:#d9b25c;
+--slab:"Alfa Slab One",Rockwell,serif;--cond:"Oswald","Arial Narrow",sans-serif;--mono:"Courier Prime",Courier,monospace;--wrap:min(1180px,92vw)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--mono);-webkit-font-smoothing:antialiased;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.slab{font-family:var(--slab);text-transform:uppercase;line-height:.9;font-weight:400}
+.cond{font-family:var(--cond);text-transform:uppercase;letter-spacing:.06em}
+.btn{display:inline-block;font:700 18px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:18px 28px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--gold);transition:.15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--gold)}
+.btn.alt{background:transparent;color:var(--ink)}
+.stars{color:var(--gold);letter-spacing:.4em}
+
+/* top bar */
+.top{background:var(--ink);color:var(--paper)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:20px}
+.top .brand{font:400 20px/1 var(--slab);text-transform:uppercase;letter-spacing:.04em}
+.top .brand span{color:var(--gold-l)}
+.top ul{display:flex;gap:28px;list-style:none;font:600 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase}
+.top ul a:hover{color:var(--gold-l)}
+
+/* hero poster */
+.bill{padding:50px 0 80px}
+.frame{border:4px solid var(--ink);outline:2px solid var(--ink);outline-offset:6px;padding:46px 40px 40px;text-align:center;position:relative;margin:6px}
+.frame .presents{font:700 15px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase}
+.frame h1{font-size:clamp(52px,13vw,190px);margin:24px 0 6px}
+.frame h1 .g{color:var(--gold)}
+.frame .sub{font:600 clamp(20px,2.6vw,34px)/1.1 var(--cond);text-transform:uppercase;letter-spacing:.14em}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin:44px auto 36px;max-width:900px}
+.vs .side{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:16px 0}
+.vs .side b{display:block;font:400 clamp(26px,3vw,40px)/1 var(--slab);text-transform:uppercase}
+.vs .side small{font:700 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.vs .v{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:400 30px/1 var(--slab);border:3px solid var(--ink)}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:0;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink);margin:0 auto 36px;max-width:900px}
+.facts div{padding:14px 26px;font:600 16px/1.3 var(--cond);text-transform:uppercase;letter-spacing:.12em}
+.facts div+div{border-left:2px dashed var(--ink)}
+.facts b{color:var(--gold)}
+.stamp{position:absolute;right:30px;top:30px;width:130px;height:130px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;transform:rotate(14deg);color:var(--gold);font:700 14px/1.15 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.stamp b{display:block;font:400 26px/1 var(--slab)}
+
+/* strip */
+.strip{background:var(--ink);color:var(--gold-l);padding:16px 0;overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;animation:mv 40s linear infinite;font:400 26px/1 var(--slab);text-transform:uppercase}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.sh{text-align:center;margin-bottom:56px}
+.sh .stars{display:block;font-size:18px;margin-bottom:12px}
+.sh h2{font-size:clamp(34px,8.4vw,96px);overflow-wrap:anywhere}
+.sh p{max-width:560px;margin:16px auto 0}
+
+/* fight card */
+.card{border:4px solid var(--ink);background:var(--paper)}
+.bout{display:grid;grid-template-columns:110px 1fr 70px 1fr 160px;align-items:center;gap:20px;padding:26px 28px;border-bottom:2px solid var(--ink);transition:background .2s}
+.bout:last-child{border-bottom:0}
+.bout:hover{background:var(--paper-2)}
+.bout .no{font:700 14px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.bout .no b{display:block;font:400 34px/1 var(--slab);color:var(--gold)}
+.bout h3{font:400 clamp(24px,2.6vw,36px)/1 var(--slab);text-transform:uppercase}
+.bout .x{font:700 18px/1 var(--cond);text-align:center;color:var(--gold)}
+.bout .opp{font:600 20px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.06em;color:#5b5143}
+.bout .tag{justify-self:end;font:700 13px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:9px 12px}
+.bout.main{background:var(--ink);color:var(--paper)}
+.bout.main .opp{color:#b9ab90}
+.bout.main .tag{background:var(--gold);color:var(--ink)}
+
+/* schedule */
+.sched{background:var(--ink);color:var(--paper)}
+.sched .sh h2{color:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);border:3px solid var(--gold)}
+.day{border-right:2px solid rgba(217,178,92,.4);padding:0 0 18px}
+.day:last-child{border-right:0}
+.day h3{font:400 22px/1 var(--slab);text-transform:uppercase;background:var(--gold);color:var(--ink);text-align:center;padding:14px 0;margin-bottom:12px}
+.day p{padding:10px 16px;font:600 17px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.day p span{display:block;font:400 14px/1 var(--mono);color:var(--gold-l);margin-bottom:4px;letter-spacing:0}
+
+/* coaches */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.coach{border:3px solid var(--ink);padding:14px;background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.coach .img{aspect-ratio:1/1;background:repeating-linear-gradient(45deg,#d5c4a2 0 14px,#dccdae 14px 28px);display:grid;place-items:center;border:2px solid var(--ink);font:700 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8a7a5d;filter:sepia(.3)}
+.coach h3{font:400 26px/1 var(--slab);text-transform:uppercase;margin:16px 0 6px}
+.coach p{font-size:14px}
+.coach .rec{display:flex;justify-content:space-between;border-top:2px dashed var(--ink);margin-top:14px;padding-top:10px;font:700 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.ticket{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 90px;position:relative;
+-webkit-mask:radial-gradient(circle 14px at calc(100% - 90px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 90px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket.gold{background:var(--gold);color:var(--ink)}
+.ticket .main{padding:30px 26px}
+.ticket .main small{font:700 12px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.ticket h3{font:400 30px/1 var(--slab);text-transform:uppercase;margin:12px 0 16px}
+.ticket .amt{font:700 44px/1 var(--cond)}
+.ticket .amt span{font-size:16px;opacity:.7}
+.ticket ul{list-style:none;margin-top:16px;font-size:14px;display:grid;gap:4px}
+.ticket ul li::before{content:"✶ ";color:var(--gold-l)}
+.ticket.gold ul li::before{color:var(--ink)}
+.ticket .stub{border-left:2px dashed rgba(236,223,198,.5);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font:400 22px/1 var(--slab);text-transform:uppercase;letter-spacing:.06em}
+.ticket.gold .stub{border-color:rgba(20,18,16,.4)}
+.ticket a{position:absolute;inset:0}
+.ticket:hover{transform:rotate(-1deg)}
+.ticket{transition:transform .2s}
+
+/* signup */
+.signup .frame{text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:50px}
+.signup h2{font-size:clamp(46px,6vw,84px)}
+.form{display:grid;gap:14px}
+.form label{font:700 13px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;display:grid;gap:6px}
+.form input,.form select{background:transparent;border:0;border-bottom:3px solid var(--ink);font:400 18px var(--mono);padding:10px 2px;outline:none;color:var(--ink)}
+.form input:focus{border-color:var(--gold)}
+.form .btn{margin-top:14px;justify-self:start;cursor:pointer}
+.ok{display:none;font:400 24px var(--slab);text-transform:uppercase;color:var(--gold)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);padding:80px 0}
+.contact .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.contact small{font:700 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l)}
+.contact p{font:400 26px/1.15 var(--slab);text-transform:uppercase;margin-top:12px}
+.contact a:hover{color:var(--gold-l)}
+footer{background:var(--ink);color:#8d826e;border-top:2px dashed #3a342b;padding:26px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer nav{display:flex;gap:22px}
+
+@media (max-width:960px){
+  .top ul{display:none}
+  .stamp{position:static;width:104px;height:104px;margin:0 auto 18px;font-size:11px}.stamp b{font-size:19px}
+  .frame{padding:40px 20px}
+  .vs{grid-template-columns:1fr;gap:16px}.vs .v{margin:auto}
+  .facts div{width:50%}.facts div+div{border-left:0}
+  .bout{grid-template-columns:60px minmax(0,1fr);gap:6px 14px;padding:20px 16px}.bout h3{font-size:22px;overflow-wrap:anywhere}.bout .x,.bout .opp{grid-column:2}.bout .x{text-align:left}.bout .tag{grid-column:2;justify-self:start;margin-top:8px}
+  .days{grid-template-columns:repeat(2,1fr)}.day{border-bottom:2px solid rgba(217,178,92,.4)}
+  .cgrid,.tickets,.contact .wrap{grid-template-columns:1fr}
+  .signup .frame{grid-template-columns:1fr;padding:34px 22px}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){.strip div{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand">Box Academy <span>Bern</span></a>
+    <ul><li><a href="#angebot">Fight Card</a></li><li><a href="#stundenplan">Stundenplan</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#preise">Tickets</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  </div>
+</header>
+
+<section class="bill" style="padding-top:50px">
+  <div class="wrap">
+    <div class="frame">
+      <div class="stamp"><span>1. Training<b>Gratis</b></span></div>
+      <p class="presents"><span class="stars">★★★</span> Box Academy Bern präsentiert <span class="stars">★★★</span></p>
+      <h1 class="slab">Jeden Tag<br><span class="g">im Ring</span></h1>
+      <p class="sub">Boxen · Fitnessboxen · Kids · Wettkampf</p>
+      <div class="vs">
+        <div class="side"><b>Du</b><small>Herausforderer · Bern</small></div>
+        <div class="v">vs</div>
+        <div class="side"><b>Deine Ausreden</b><small>Titelverteidiger · seit Jahren</small></div>
+      </div>
+      <div class="facts">
+        <div>Ort: <b>Randweg 15</b></div><div>Stadt: <b>3013 Bern</b></div><div>Runden: <b>20+ / Woche</b></div><div>Eintritt: <b>Gratis</b></div>
+      </div>
+      <a href="#probetraining" class="btn">Jetzt Platz sichern</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>★ Respekt ★ Technik ★ Disziplin ★ Teamgeist ★ Respekt ★ Technik ★ Disziplin ★ Teamgeist ★ Respekt ★ Technik ★ Disziplin ★ Teamgeist ★ Respekt ★ Technik ★ Disziplin ★ Teamgeist&nbsp;</div></div>
+
+<section id="angebot">
+  <div class="wrap">
+    <div class="sh"><span class="stars">★ ★ ★</span><h2 class="slab">Die Fight Card</h2><p>Sechs Trainings, ein Ziel: die beste Version von dir. Wähle deinen Kampf.</p></div>
+    <div class="card">
+      <a href="#stundenplan" class="bout main"><span class="no">Main<b>01</b></span><h3>Boxen Basic</h3><span class="x">VS</span><span class="opp">Der erste Schritt</span><span class="tag">Einsteiger</span></a>
+      <a href="#stundenplan" class="bout"><span class="no">Bout<b>02</b></span><h3>Boxen Advanced</h3><span class="x">VS</span><span class="opp">Dein Plateau</span><span class="tag">Fortgeschritten</span></a>
+      <a href="#stundenplan" class="bout"><span class="no">Bout<b>03</b></span><h3>Fitnessboxen</h3><span class="x">VS</span><span class="opp">Der Bürotag</span><span class="tag">Alle Levels</span></a>
+      <a href="#stundenplan" class="bout"><span class="no">Bout<b>04</b></span><h3>Kids &amp; Teens</h3><span class="x">VS</span><span class="opp">Die Unsicherheit</span><span class="tag">8–16 Jahre</span></a>
+      <a href="#stundenplan" class="bout"><span class="no">Bout<b>05</b></span><h3>Wettkampfteam</h3><span class="x">VS</span><span class="opp">Der Gegner</span><span class="tag">Auf Einladung</span></a>
+      <a href="#kontakt" class="bout"><span class="no">Bout<b>06</b></span><h3>Personal Training</h3><span class="x">VS</span><span class="opp">Deine Schwächen</span><span class="tag">1:1</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sched" id="stundenplan">
+  <div class="wrap">
+    <div class="sh"><span class="stars">★ ★ ★</span><h2 class="slab">Trainingsplan</h2></div>
+    <div class="days">
+      <div class="day"><h3>Mo</h3><p><span>17:30</span>Kids &amp; Teens</p><p><span>18:45</span>Basic</p><p><span>20:00</span>Advanced</p></div>
+      <div class="day"><h3>Di</h3><p><span>07:00</span>Fitnessboxen</p><p><span>18:30</span>Fitnessboxen</p><p><span>19:45</span>Wettkampf</p></div>
+      <div class="day"><h3>Mi</h3><p><span>17:30</span>Kids &amp; Teens</p><p><span>18:45</span>Basic</p><p><span>20:00</span>Sparring</p></div>
+      <div class="day"><h3>Do</h3><p><span>12:15</span>Fitnessboxen</p><p><span>18:30</span>Basic</p><p><span>19:45</span>Advanced</p></div>
+      <div class="day"><h3>Fr</h3><p><span>18:00</span>Fitnessboxen</p><p><span>19:15</span>Open Gym</p></div>
+      <div class="day"><h3>Sa</h3><p><span>10:00</span>Basic</p><p><span>11:15</span>Wettkampf</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="coaches">
+  <div class="wrap">
+    <div class="sh"><span class="stars">★ ★ ★</span><h2 class="slab">In deiner Ecke</h2></div>
+    <div class="cgrid">
+      <div class="coach"><div class="img">Foto Coach</div><h3>Vorname Name</h3><p>Head Coach · Swiss Boxing Trainer</p><div class="rec"><span>Erfahrung</span><span>XX Jahre</span></div></div>
+      <div class="coach"><div class="img">Foto Coach</div><h3>Vorname Name</h3><p>Boxen &amp; Fitnessboxen</p><div class="rec"><span>Erfahrung</span><span>XX Jahre</span></div></div>
+      <div class="coach"><div class="img">Foto Coach</div><h3>Vorname Name</h3><p>Kids &amp; Teens · J+S-Leiter</p><div class="rec"><span>Erfahrung</span><span>XX Jahre</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="preise" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="stars">★ ★ ★</span><h2 class="slab">Tickets</h2><p>Preise sind Platzhalter.</p></div>
+    <div class="tickets">
+      <div class="ticket"><div class="main"><small>Admit · 10×</small><h3>10er-Abo</h3><div class="amt">CHF XXX</div><ul><li>10 Trainings</li><li>6 Monate gültig</li></ul></div><div class="stub">Nr. 001</div><a href="#probetraining" aria-label="10er-Abo anfragen"></a></div>
+      <div class="ticket gold"><div class="main"><small>Admit · Unlimited</small><h3>Unlimited</h3><div class="amt">CHF XX <span>/ Mt.</span></div><ul><li>Alle Trainings</li><li>Open Gym</li></ul></div><div class="stub">Bestseller</div><a href="#probetraining" aria-label="Unlimited anfragen"></a></div>
+      <div class="ticket"><div class="main"><small>Admit · Junior</small><h3>Kids &amp; Teens</h3><div class="amt">CHF XX <span>/ Mt.</span></div><ul><li>2× pro Woche</li><li>Geschwisterrabatt</li></ul></div><div class="stub">Nr. 003</div><a href="#probetraining" aria-label="Kids anfragen"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="signup bill" id="probetraining" style="padding-top:0">
+  <div class="wrap">
+    <div class="frame">
+      <div><p class="presents"><span class="stars">★</span> Anmeldung</p><h2 class="slab" style="margin-top:16px">Steig in<br>den Ring</h2><p style="margin-top:16px">Erstes Training gratis. Handschuhe leihen wir dir aus.</p></div>
+      <form class="form" id="form">
+        <label>Name<input name="name" required></label>
+        <label>E-Mail<input type="email" name="email" required></label>
+        <label>Training<select name="t"><option>Boxen Basic</option><option>Boxen Advanced</option><option>Fitnessboxen</option><option>Kids &amp; Teens</option></select></label>
+        <button class="btn" type="submit">Anmelden ★</button>
+        <p class="ok" id="ok">Danke! Wir melden uns.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div><small>Ort</small><p>Randweg 15<br>3013 Bern</p></div>
+    <div><small>E-Mail</small><p><a href="mailto:info@boxacademybern.ch">info@<br>boxacademybern.ch</a></p></div>
+    <div><small>Route</small><p><a href="https://maps.google.com/?q=Randweg+15,+3013+Bern" target="_blank" rel="noopener">Karte öffnen ↗</a></p></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Box Academy Bern</span><nav><a href="#">Instagram</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav></div></footer>
+<script>
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(!e.target.checkValidity()){e.target.reportValidity();return}document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>

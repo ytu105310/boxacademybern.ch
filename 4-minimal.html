@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Academy Bern – Design 4 «Minimal»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0a0a0a;--bk-2:#141414;--line:#262626;--beige:#e9e0cf;--muted:#8c8579;--gold:#c6a45a;
+--f:"Space Grotesk",system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bk);color:var(--beige);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.px{padding-inline:var(--pad)}
+.lbl{font:500 12px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lbl b{color:var(--gold);font-weight:500}
+.g{color:var(--gold)}
+.arrow{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--f);border-bottom:1px solid var(--gold);padding-bottom:6px;transition:gap .2s}
+.arrow:hover{gap:18px;color:var(--gold)}
+
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;height:72px;mix-blend-mode:difference;color:#fff}
+header .logo{font:700 15px/1 var(--f);letter-spacing:.04em}
+header ul{display:flex;gap:30px;list-style:none;font-size:14px}
+header ul a{opacity:.8}header ul a:hover{opacity:1}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:120px;position:relative;overflow:hidden}
+.hero-top{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.hero-top p{grid-column:1/5;font:300 clamp(20px,2vw,28px)/1.3 var(--f)}
+.hero-top .meta{grid-column:9/13;display:grid;gap:14px;align-content:start}
+.hero-top .meta div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.hero-top .meta span{color:var(--muted)}
+.circle{position:absolute;right:14vw;top:34vh;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3c27a,var(--gold) 40%,#7c6127 100%);box-shadow:0 40px 120px rgba(198,164,90,.25)}
+.wordmark{font:700 clamp(56px,15vw,290px)/.95 var(--f);letter-spacing:-.055em;position:relative;white-space:nowrap;padding-bottom:.14em}
+.wordmark span{color:transparent;-webkit-text-stroke:1px var(--beige)}
+.hero-bot{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-block:22px;position:relative;background:var(--bk)}
+
+section{padding-block:130px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.sec-l{grid-column:1/4}
+.sec-r{grid-column:4/13}
+h2{font:400 clamp(40px,5.2vw,78px)/1 var(--f);letter-spacing:-.035em;margin-bottom:60px;max-width:14ch}
+
+/* list */
+.row{display:grid;grid-template-columns:60px 1fr 1fr 120px;gap:20px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line);transition:color .25s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .i{font-size:13px;color:var(--muted)}
+.row h3{font:400 clamp(26px,2.8vw,40px)/1 var(--f);letter-spacing:-.02em;transition:transform .3s}
+.row p{color:var(--muted);font-size:15px}
+.row .m{text-align:right;font-size:13px;color:var(--muted)}
+.row:hover h3{color:var(--gold);transform:translateX(10px)}
+
+/* week grid */
+.week{display:grid;grid-template-columns:repeat(6,1fr);border-left:1px solid var(--line)}
+.col{border-right:1px solid var(--line);min-height:380px;position:relative}
+.col h4{font:500 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;padding:14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.ev{margin:10px;padding:12px;background:var(--bk-2);border-left:2px solid var(--line);font-size:14px;line-height:1.3;transition:.2s}
+.ev b{display:block;font-weight:500}
+.ev small{color:var(--muted)}
+.ev.gd{border-left-color:var(--gold)}
+.ev:hover{background:#1c1c1c}
+.legend{display:flex;gap:24px;margin-top:20px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--line)}
+.legend i.gd{background:var(--gold)}
+
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.coach .img{aspect-ratio:3/4;background:var(--bk-2);display:grid;place-items:center;color:#3e3c38;font-size:12px;letter-spacing:.14em;text-transform:uppercase;filter:grayscale(1);transition:filter .3s}
+.coach h3{font:400 22px/1.2 var(--f);margin-top:16px}
+.coach p{color:var(--muted);font-size:14px}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pr{border-top:1px solid var(--beige);padding-top:22px;display:flex;flex-direction:column;gap:16px}
+.pr.hot{border-top:2px solid var(--gold)}
+.pr .n{font:300 clamp(48px,5vw,76px)/1 var(--f);letter-spacing:-.04em}
+.pr .n small{font-size:15px;color:var(--muted);letter-spacing:0}
+.pr ul{list-style:none;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+
+/* cta */
+.cta{background:var(--beige);color:var(--bk)}
+.cta .lbl{color:#7b7466}
+.cta h2{max-width:none;font-size:clamp(52px,8vw,140px);margin-bottom:50px}
+.cta h2 .g{color:#9b7a2f}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:0;border-top:1px solid var(--bk)}
+.form input{background:transparent;border:0;border-bottom:1px solid var(--bk);padding:22px 0;font:400 20px var(--f);outline:none;color:var(--bk)}
+.form input+input{border-left:1px solid var(--bk);padding-left:20px}
+.form input::placeholder{color:#8a8274}
+.form button{background:var(--bk);color:var(--beige);border:0;font:500 16px var(--f);padding:0 40px;cursor:pointer;transition:.2s}
+.form button:hover{background:var(--gold);color:var(--bk)}
+.ok{display:none;margin-top:20px;font-size:20px}
+
+footer{padding-block:60px 30px;border-top:1px solid var(--line)}
+footer .grid{align-items:end}
+footer .big{grid-column:1/8;font:400 clamp(28px,3vw,44px)/1.15 var(--f);letter-spacing:-.02em}
+footer .big a:hover{color:var(--gold)}
+footer .links{grid-column:9/13;display:grid;gap:8px;font-size:14px;color:var(--muted);justify-items:end}
+footer .copy{margin-top:60px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+
+@media (max-width:900px){
+  header ul{display:none}
+  .hero-top p{grid-column:1/13}.hero-top .meta{grid-column:1/13;margin-top:20px}
+  .circle{width:60vw;right:-10vw;top:48vh;opacity:.85}
+  .sec-l,.sec-r{grid-column:1/13}.sec-l{margin-bottom:20px}
+  .row{grid-template-columns:40px 1fr}.row p,.row .m{grid-column:2;text-align:left}
+  .week{grid-template-columns:repeat(2,1fr)}.col{min-height:0;border-bottom:1px solid var(--line)}
+  .coaches,.prices{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}.form input+input{border-left:0;padding-left:0}.form button{padding:20px}
+  footer .big,footer .links{grid-column:1/13;justify-items:start}
+  section{padding-block:90px}
+}
+</style>
+</head>
+<body>
+<header class="px">
+  <a href="#" class="logo">BOX ACADEMY BERN</a>
+  <ul><li><a href="#angebot">Angebot</a></li><li><a href="#plan">Plan</a></li><li><a href="#team">Team</a></li><li><a href="#preise">Preise</a></li><li><a href="#start">Probetraining ↗</a></li></ul>
+</header>
+
+<div class="hero px">
+  <div class="circle" aria-hidden="true"></div>
+  <div class="hero-top">
+    <p>Boxen, reduziert auf das Wesentliche. Technik, Atmung, Fokus – <span class="g">mitten in Bern.</span></p>
+    <div class="meta">
+      <div><span>Ort</span>Randweg 15, 3013 Bern</div>
+      <div><span>Trainings</span>20+ pro Woche</div>
+      <div><span>Probetraining</span>Kostenlos</div>
+    </div>
+  </div>
+  <div>
+    <h1 class="wordmark">Box<span>Academy</span></h1>
+    <div class="hero-bot"><span class="lbl"><b>●</b> Jetzt neue Mitglieder</span><a href="#start" class="arrow">Probetraining buchen <span>→</span></a></div>
+  </div>
+</div>
+
+<section class="px" id="angebot">
+  <div class="grid">
+    <div class="sec-l"><span class="lbl"><b>01</b> / Angebot</span></div>
+    <div class="sec-r">
+      <h2>Sechs Programme. <span class="g">Ein Anspruch.</span></h2>
+      <a href="#plan" class="row"><span class="i">01</span><h3>Boxen Basic</h3><p>Stand, Deckung, Beinarbeit, erste Kombinationen.</p><span class="m">Einsteiger</span></a>
+      <a href="#plan" class="row"><span class="i">02</span><h3>Boxen Advanced</h3><p>Konter, Pratzen, kontrolliertes Sparring.</p><span class="m">Fortgeschritten</span></a>
+      <a href="#plan" class="row"><span class="i">03</span><h3>Fitnessboxen</h3><p>Ganzkörpertraining ohne Kontakt.</p><span class="m">Alle Levels</span></a>
+      <a href="#plan" class="row"><span class="i">04</span><h3>Kids &amp; Teens</h3><p>Koordination, Selbstvertrauen, Disziplin.</p><span class="m">8–16 Jahre</span></a>
+      <a href="#plan" class="row"><span class="i">05</span><h3>Wettkampfteam</h3><p>Vorbereitung auf Amateurkämpfe.</p><span class="m">Auf Einladung</span></a>
+      <a href="#start" class="row"><span class="i">06</span><h3>Personal Training</h3><p>1:1, individuell und flexibel.</p><span class="m">Auf Anfrage</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="px" id="plan">
+  <div class="grid">
+    <div class="sec-l"><span class="lbl"><b>02</b> / Wochenplan</span></div>
+    <div class="sec-r">
+      <h2>Deine Woche auf einen Blick.</h2>
+      <div class="week">
+        <div class="col"><h4>Mo</h4><div class="ev"><b>Kids &amp; Teens</b><small>17:30</small></div><div class="ev"><b>Basic</b><small>18:45</small></div><div class="ev gd"><b>Advanced</b><small>20:00</small></div></div>
+        <div class="col"><h4>Di</h4><div class="ev"><b>Fitnessboxen</b><small>07:00</small></div><div class="ev"><b>Fitnessboxen</b><small>18:30</small></div><div class="ev gd"><b>Wettkampf</b><small>19:45</small></div></div>
+        <div class="col"><h4>Mi</h4><div class="ev"><b>Kids &amp; Teens</b><small>17:30</small></div><div class="ev"><b>Basic</b><small>18:45</small></div><div class="ev gd"><b>Sparring</b><small>20:00</small></div></div>
+        <div class="col"><h4>Do</h4><div class="ev"><b>Fitnessboxen</b><small>12:15</small></div><div class="ev"><b>Basic</b><small>18:30</small></div><div class="ev gd"><b>Advanced</b><small>19:45</small></div></div>
+        <div class="col"><h4>Fr</h4><div class="ev"><b>Fitnessboxen</b><small>18:00</small></div><div class="ev"><b>Open Gym</b><small>19:15</small></div></div>
+        <div class="col"><h4>Sa</h4><div class="ev"><b>Basic</b><small>10:00</small></div><div class="ev gd"><b>Wettkampf</b><small>11:15</small></div></div>
+      </div>
+      <div class="legend"><span><i></i>Alle Levels</span><span><i class="gd"></i>Fortgeschritten</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="px" id="team">
+  <div class="grid">
+    <div class="sec-l"><span class="lbl"><b>03</b> / Team</span></div>
+    <div class="sec-r">
+      <h2>Coaches mit Erfahrung.</h2>
+      <div class="coaches">
+        <div class="coach"><div class="img">Foto</div><h3>Vorname Name</h3><p>Head Coach</p></div>
+        <div class="coach"><div class="img">Foto</div><h3>Vorname Name</h3><p>Boxen &amp; Fitness</p></div>
+        <div class="coach"><div class="img">Foto</div><h3>Vorname Name</h3><p>Kids &amp; Teens</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="px" id="preise">
+  <div class="grid">
+    <div class="sec-l"><span class="lbl"><b>04</b> / Preise</span></div>
+    <div class="sec-r">
+      <h2>Transparent. Fair. <span class="g">Flexibel.</span></h2>
+      <div class="prices">
+        <div class="pr"><span class="lbl">10er-Abo</span><div class="n">CHF XXX</div><ul><li>10 Trainings</li><li>6 Monate gültig</li></ul><a href="#start" class="arrow" style="align-self:start">Anfragen →</a></div>
+        <div class="pr hot"><span class="lbl"><b>Unlimited</b></span><div class="n">CHF XX <small>/ Monat</small></div><ul><li>Alle Gruppentrainings</li><li>Open Gym, pausierbar</li></ul><a href="#start" class="arrow" style="align-self:start">Mitglied werden →</a></div>
+        <div class="pr"><span class="lbl">Kids &amp; Teens</span><div class="n">CHF XX <small>/ Monat</small></div><ul><li>2× pro Woche</li><li>Geschwisterrabatt</li></ul><a href="#start" class="arrow" style="align-self:start">Anfragen →</a></div>
+      </div>
+      <p class="lbl" style="margin-top:30px;text-transform:none;letter-spacing:0">Preise sind Platzhalter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="px cta" id="start">
+  <span class="lbl"><b style="color:#9b7a2f">05</b> / Probetraining</span>
+  <h2 style="margin-top:30px">Der erste Schritt <span class="g">ist gratis.</span></h2>
+  <form class="form" id="form">
+    <input name="name" placeholder="Name" required aria-label="Name">
+    <input type="email" name="email" placeholder="E-Mail" required aria-label="E-Mail">
+    <button type="submit">Anfragen →</button>
+  </form>
+  <p class="ok" id="ok">Danke. Wir melden uns innert 24 Stunden.</p>
+</section>
+
+<footer class="px">
+  <div class="grid">
+    <div class="big">Randweg 15, 3013 Bern<br><a href="mailto:info@boxacademybern.ch">info@boxacademybern.ch</a></div>
+    <div class="links"><a href="https://maps.google.com/?q=Randweg+15,+3013+Bern" target="_blank" rel="noopener">Route ↗</a><a href="#">Instagram ↗</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Box Academy Bern</span><span>Design 4 · Minimal</span></div>
+</footer>
+<script>
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(!e.target.checkValidity()){e.target.reportValidity();return}document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>
