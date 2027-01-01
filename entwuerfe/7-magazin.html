@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Academy Bern – Design 7 «Magazin»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe6d3;--paper-2:#e4d8bf;--ink:#0f0f0f;--gold:#b88a2e;--gold-l:#d9ac52;--muted:#6c6555;
+--d:"Unbounded",system-ui,sans-serif;--b:"Instrument Sans",system-ui,sans-serif;--wrap:min(1260px,93vw)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.tag{font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:.95;letter-spacing:-.03em}
+h2{font-size:clamp(38px,5vw,76px);margin:16px 0 40px}
+h2 i{font-style:normal;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 24px;font:600 13px/1 var(--d);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;transition:.2s}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+/* masthead */
+.mast{border-bottom:2px solid var(--ink)}
+.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.mast .l,.mast .r{font:500 13px/1.3 var(--b);color:var(--muted)}
+.mast .r{text-align:right}
+.mast .logo{font:900 22px/1 var(--d);letter-spacing:-.02em;text-transform:uppercase}
+.mast .logo b{color:var(--gold)}
+.sub{border-bottom:1px solid var(--ink)}
+.sub .wrap{display:flex;gap:30px;height:46px;align-items:center;overflow-x:auto}
+.sub a{font:600 11px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.sub a:hover{color:var(--gold)}
+.sub a.cta{margin-left:auto;color:var(--gold)}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.25fr 1fr;border-bottom:2px solid var(--ink);min-height:calc(100svh - 124px)}
+.cover-l{padding:60px 50px 50px 0;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.cover h1{font-size:clamp(54px,7.2vw,118px);margin:26px 0 30px}
+.cover h1 i{font-style:normal;color:var(--gold)}
+.cover p.lead{font-size:20px;max-width:520px;color:#2f2c26}
+.cover .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.cover .foot{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--ink)}
+.cover .foot div{padding-top:16px}
+.cover .foot b{display:block;font:800 30px/1 var(--d)}
+.cover .foot span{font-size:13px;color:var(--muted)}
+.cover-r{position:relative;background:var(--ink);color:var(--paper);overflow:hidden;display:flex;align-items:flex-end}
+.big15{position:absolute;right:-4%;top:-6%;font:900 clamp(260px,34vw,520px)/.8 var(--d);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.cover-r .ph{position:absolute;inset:38% 40px 140px 40px;background:repeating-linear-gradient(135deg,#1a1917 0 20px,#1f1e1b 20px 40px);display:grid;place-items:center;font:600 11px/1.5 var(--d);letter-spacing:.14em;text-transform:uppercase;color:#5e5849;text-align:center}
+.cover-r .cap{position:relative;padding:30px 40px;width:100%;border-top:1px solid #2d2b27;display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#b8ae99}
+.cover-r .cap b{color:var(--gold-l);font:600 11px var(--d);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+section{padding:110px 0;border-bottom:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:260px 1fr;gap:50px}
+.side .tag{color:var(--gold)}
+.side p{color:var(--muted);font-size:15px;margin-top:16px}
+
+/* index of programs */
+.toc{border-top:2px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:70px 1fr 1.1fr 60px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--ink);transition:.25s}
+.toc a:hover{background:var(--ink);color:var(--paper);padding-inline:20px}
+.toc .pg{font:800 14px/1 var(--d);color:var(--gold)}
+.toc h3{font-size:clamp(24px,2.6vw,38px)}
+.toc p{font-size:15px;color:var(--muted)}
+.toc a:hover p{color:#c3b89f}
+.toc .ar{justify-self:end;font:400 26px/1 var(--d)}
+
+/* feature */
+.feature{background:var(--ink);color:var(--paper)}
+.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.feature blockquote{font:600 clamp(28px,3.2vw,46px)/1.15 var(--d);letter-spacing:-.02em}
+.feature blockquote i{font-style:normal;color:var(--gold-l)}
+.feature .tag{color:var(--gold-l)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #35322c}
+.facts div{padding:26px 20px 26px 0;border-bottom:1px solid #35322c}
+.facts b{display:block;font:800 44px/1 var(--d);color:var(--gold-l)}
+.facts span{font-size:14px;color:#b8ae99}
+
+/* schedule table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:600 11px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:0 12px 14px;border-bottom:2px solid var(--ink)}
+.tbl td{padding:16px 12px;border-bottom:1px solid var(--ink);vertical-align:top;font-size:15px}
+.tbl td:first-child{font:800 16px var(--d)}
+.tbl tr.today td{background:var(--paper-2)}
+.tbl tr.today td:first-child::after{content:" ●";color:var(--gold)}
+.tbl span{display:inline-block;margin:0 14px 6px 0}
+.tbl span time{font:600 12px var(--d);color:var(--gold);margin-right:6px}
+.tbl span.adv{font-weight:600}
+.tblwrap{overflow-x:auto}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+.price{padding:36px 32px;display:flex;flex-direction:column;gap:16px}
+.price+.price{border-left:1px solid var(--ink)}
+.price.hot{background:var(--gold)}
+.price h3{font-size:22px}
+.price .amt{font:900 clamp(44px,4.6vw,64px)/1 var(--d);letter-spacing:-.04em}
+.price .amt small{font:500 14px var(--b);letter-spacing:0;color:var(--muted)}
+.price.hot .amt small{color:#4a3a18}
+.price ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.price li{border-top:1px solid rgba(15,15,15,.2);padding-top:8px}
+.price .btn{margin-top:auto;justify-content:center}
+.note{margin-top:18px;font-size:13px;color:var(--muted)}
+
+/* letter / form */
+.letter .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.letter p{color:#2f2c26;max-width:460px}
+form{border:2px solid var(--ink);padding:36px;display:grid;gap:18px;background:var(--paper-2)}
+form label{font:600 11px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;display:grid;gap:8px}
+form input,form select{background:var(--paper);border:1.5px solid var(--ink);font:500 16px var(--b);padding:14px;outline:none;border-radius:0;width:100%;color:var(--ink)}
+form input:focus{border-color:var(--gold)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-content:center;cursor:pointer}
+.ok{display:none;font:800 22px var(--d);color:var(--gold)}
+
+footer{padding:50px 0 40px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;align-items:end}
+footer .logo{font:900 clamp(34px,5vw,70px)/.9 var(--d);letter-spacing:-.04em;text-transform:uppercase}
+footer .logo b{color:var(--gold)}
+footer p{font-size:14px;color:var(--muted)}
+footer a:hover{color:var(--gold)}
+
+@media (max-width:980px){
+  .mast .l,.mast .r{display:none}.mast .wrap{grid-template-columns:1fr}.mast .logo{text-align:center}
+  .cover,.feature .wrap,.letter .wrap,.cols{grid-template-columns:1fr}
+  .cover-l{padding:40px 0;border-right:0}
+  .cover-r{min-height:70vh}
+  .toc a{grid-template-columns:44px 1fr 30px}.toc p{grid-column:2}
+  .prices{grid-template-columns:1fr}.price+.price{border-left:0;border-top:1px solid var(--ink)}
+  footer .wrap{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+@media (max-width:520px){form .row{grid-template-columns:1fr}.cover .foot{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mast"><div class="wrap">
+    <span class="l">Ausgabe 01 / 2027<br>Boxtraining in Bern</span>
+    <a href="#" class="logo">Box <b>Academy</b> Bern</a>
+    <span class="r">Randweg 15<br>3013 Bern</span>
+  </div></div>
+  <nav class="sub"><div class="wrap">
+    <a href="#inhalt">Inhalt</a><a href="#plan">Stundenplan</a><a href="#preise">Preise</a><a href="#kontakt">Kontakt</a><a href="#brief" class="cta">Probetraining →</a>
+  </div></nav>
+</header>
+
+<div class="wrap cover">
+  <div class="cover-l">
+    <span class="tag" style="color:var(--gold)">Titelgeschichte</span>
+    <h1>Training mit <i>Haltung.</i></h1>
+    <p class="lead">Wie aus dem ersten unsicheren Jab eine saubere Kombination wird, egal ob mit 10 oder mit 60, als Frau oder Mann, zum Ausgleich oder für die Fitness.</p>
+    <div class="ctas"><a href="#brief" class="btn dark">Probetraining buchen →</a><a href="#inhalt" class="btn">Zum Inhalt</a></div>
+    <div class="foot">
+      <div><b>20+</b><span>Trainings pro Woche</span></div>
+      <div><b>6</b><span>Programme</span></div>
+      <div><b>0.–</b><span>erstes Training</span></div>
+    </div>
+  </div>
+  <div class="cover-r">
+    <span class="big15" aria-hidden="true">15</span>
+    <div class="ph">Coverfoto<br>(Boxerin am Sandsack)</div>
+    <div class="cap"><div><b>Adresse</b>Randweg 15, 3013 Bern</div><div><b>Seite</b>01</div></div>
+  </div>
+</div>
+
+<section id="inhalt">
+  <div class="wrap cols">
+    <div class="side"><span class="tag">Inhalt</span><p>Sechs Programme, ein Ziel: dich Schritt für Schritt besser machen.</p></div>
+    <div>
+      <h2 style="margin-top:0">In dieser <i>Ausgabe.</i></h2>
+      <div class="toc">
+        <a href="#plan"><span class="pg">S. 02</span><h3>Boxen Basic</h3><p>Stand, Deckung und erste Kombinationen. Für Einsteiger, 60 Min.</p><span class="ar">→</span></a>
+        <a href="#plan"><span class="pg">S. 04</span><h3>Boxen Advanced</h3><p>Konter, Pratzen und kontrolliertes Sparring. 90 Min.</p><span class="ar">→</span></a>
+        <a href="#plan"><span class="pg">S. 06</span><h3>Fitnessboxen</h3><p>Ganzkörpertraining ohne Kontakt, für alle Levels.</p><span class="ar">→</span></a>
+        <a href="#plan"><span class="pg">S. 08</span><h3>Kids &amp; Teens</h3><p>Koordination und Selbstvertrauen, 8–16 Jahre.</p><span class="ar">→</span></a>
+        <a href="#plan"><span class="pg">S. 10</span><h3>Wettkampfteam</h3><p>Vorbereitung auf Amateurkämpfe, auf Einladung.</p><span class="ar">→</span></a>
+        <a href="#brief"><span class="pg">S. 12</span><h3>Personal Training</h3><p>1:1 mit deinem Coach, auf Anfrage.</p><span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div><span class="tag">Reportage</span><blockquote style="margin-top:22px">«Gute Technik schützt. Darum lernst du bei uns zuerst, <i>wie man sich bewegt</i>, bevor es um harte Schläge geht.»</blockquote><p style="margin-top:20px;color:#b8ae99;font-size:14px">Platzhalter für ein Zitat des Head Coach</p></div>
+    <div class="facts">
+      <div><b>8–60</b><span>Jahre alt sind unsere Mitglieder</span></div>
+      <div><b>XX</b><span>Coaches im Team</span></div>
+      <div><b>1</b><span>Gratis-Probetraining</span></div>
+      <div><b>7</b><span>Tage Zugang mit Unlimited</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap cols">
+    <div class="side"><span class="tag">Stundenplan</span><p>Fett gedruckt: Trainings für Fortgeschrittene. Zeiten sind Platzhalter.</p></div>
+    <div>
+      <h2 style="margin-top:0">Die <i>Woche.</i></h2>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Tag</th><th>Trainings</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="preise">
+  <div class="wrap">
+    <span class="tag" style="color:var(--gold)">Abonnement</span>
+    <h2>Dein <i>Abo.</i></h2>
+    <div class="prices">
+      <div class="price"><h3>10er-Abo</h3><div class="amt">CHF XXX</div><ul><li>10 Trainings nach Wahl</li><li>6 Monate gültig</li></ul><a href="#brief" class="btn">Anfragen</a></div>
+      <div class="price hot"><span class="tag">Empfohlen</span><h3>Unlimited</h3><div class="amt">CHF XX <small>/ Monat</small></div><ul><li>Alle Gruppentrainings</li><li>Open Gym</li><li>Pausierbar</li></ul><a href="#brief" class="btn dark">Mitglied werden</a></div>
+      <div class="price"><h3>Kids &amp; Teens</h3><div class="amt">CHF XX <small>/ Monat</small></div><ul><li>2× pro Woche</li><li>Geschwisterrabatt</li></ul><a href="#brief" class="btn">Anfragen</a></div>
+    </div>
+    <p class="note">Preise sind Platzhalter.</p>
+  </div>
+</section>
+
+<section class="letter" id="brief">
+  <div class="wrap">
+    <div><span class="tag" style="color:var(--gold)">Leserbrief an uns</span><h2>Schreib uns <i>zuerst.</i></h2><p>Das erste Training ist kostenlos. Sag uns, was du ausprobieren möchtest, und wir schlagen dir einen Termin vor.</p></div>
+    <form id="form" novalidate>
+      <div class="row"><label>Vorname<input name="v" required></label><label>Nachname<input name="n" required></label></div>
+      <label>E-Mail<input type="email" name="e" required></label>
+      <label>Training<select><option>Boxen Basic</option><option>Boxen Advanced</option><option>Fitnessboxen</option><option>Kids &amp; Teens</option><option>Personal Training</option></select></label>
+      <button class="btn dark" type="submit">Abschicken →</button>
+      <p class="ok" id="ok">Danke! Wir melden uns innert 24 Stunden.</p>
+    </form>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="logo">Box <b>Academy</b><br>Bern</div>
+    <p>Randweg 15<br>3013 Bern<br><a href="https://maps.google.com/?q=Randweg+15,+3013+Bern" target="_blank" rel="noopener">Route ↗</a></p>
+    <p><a href="mailto:info@boxacademybern.ch">info@boxacademybern.ch</a><br>+41 XX XXX XX XX<br><a href="#">Instagram</a> · <a href="#">Impressum</a></p>
+  </div>
+</footer>
+
+<script>
+const plan=[["Montag",[["17:30","Kids & Teens"],["18:45","Boxen Basic"],["20:00","Boxen Advanced",1]]],["Dienstag",[["07:00","Fitnessboxen"],["18:30","Fitnessboxen"],["19:45","Wettkampfteam",1]]],["Mittwoch",[["17:30","Kids & Teens"],["18:45","Boxen Basic"],["20:00","Sparring",1]]],["Donnerstag",[["12:15","Fitnessboxen"],["18:30","Boxen Basic"],["19:45","Boxen Advanced",1]]],["Freitag",[["18:00","Fitnessboxen"],["19:15","Open Gym"]]],["Samstag",[["10:00","Boxen Basic"],["11:15","Wettkampfteam",1]]]];
+const today=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][new Date().getDay()];
+document.getElementById('tbody').innerHTML=plan.map(([d,ev])=>`<tr class="${d===today?'today':''}"><td>${d}</td><td>${ev.map(([t,n,a])=>`<span class="${a?'adv':''}"><time>${t}</time>${a?'<b>'+n+'</b>':n}</span>`).join('')}</td></tr>`).join('');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(!e.target.checkValidity()){e.target.reportValidity();return}document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>
